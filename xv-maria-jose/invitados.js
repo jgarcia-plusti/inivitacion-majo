@@ -1,4 +1,7 @@
-const invitadosData = [
+// Lista de invitados - XV Años María José
+// Se registra en INVITADOS_DB para que el panel admin (../index.html) pueda leerla.
+window.INVITADOS_DB = window.INVITADOS_DB || {};
+window.INVITADOS_DB["xv-maria-jose"] = [
   { "id": "fam-hernandez-lima", "nombre": "Familia Hernandez Lima", "pases_totales": 4, "confirmed":"false" },
   { "id": "fam-lopez-cartagena", "nombre": "Familia Lopez Cartagena", "pases_totales": 2, "confirmed":"false" },
   { "id": "fam-lopez-moreida", "nombre": "Familia Lopez Moreida", "pases_totales": 4, "confirmed":"false" },
@@ -10,3 +13,6 @@ const invitadosData = [
   { "id": "fam-martinez-pardo", "nombre": "Familia Martinez Pardo", "pases_totales": 4, "confirmed":"false" },
   { "id": "pastora-aracely-martinez", "nombre": "Pastora Aracely de Martinez", "pases_totales": 1, "confirmed":"false" }
 ];
+
+// Compatibilidad con index.html de esta invitación
+var invitadosData = window.INVITADOS_DB["xv-maria-jose"];

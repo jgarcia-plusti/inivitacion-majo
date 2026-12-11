@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda Jerson &amp; Gabriela</title>
+    <meta name="description" content="Invitación a la boda de Jerson & Gabriela">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Rye&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Datos del evento y lista de invitados -->
+    <script src="config.js"></script>
+    <script src="invitados.js"></script>
+
+    <style>
+        :root {
+            --kraft: #efe3cc;
+            --cream: #fbf6ec;
+            --paper: #f7efdf;
+            --brown: #5b3a29;
+            --brown-dark: #3e2619;
+            --rust: #a5532e;
+            --burgundy: #7a2e2e;
+            --sage: #8a9a6b;
+            --wheat: #c9a66b;
+            --twine: #b8925a;
+            --barn: #7d2a22;
+            --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0 0.14  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: #e6d6bb;
+            background-image: var(--noise);
+            margin: 0;
+            overflow-x: hidden;
+            color: var(--brown);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .script-font { font-family: 'Alex Brush', cursive; font-weight: 400; }
+        .western-font { font-family: 'Rye', serif; font-weight: 400; }
+        .serif-font { font-family: 'Cormorant Garamond', serif; }
+
+        .text-rust { color: var(--rust); }
+        .text-brown { color: var(--brown); }
+        .text-burgundy { color: var(--burgundy); }
+        .text-sage { color: var(--sage); }
+        .text-wheat { color: var(--wheat); }
+
+        /* ====== CONTENEDOR ====== */
+        .invitation-container {
+            max-width: 450px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            background-color: var(--paper);
+            background-image: var(--noise),
+                radial-gradient(ellipse at 50% 0%, rgba(255, 250, 238, 0.9) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 100%, rgba(201, 166, 107, 0.18) 0%, transparent 60%);
+            box-shadow: 0 0 50px rgba(62, 38, 25, 0.25);
+            transform-origin: center top;
+        }
+
+        .invitation-pre-open { opacity: 0; transform: translateY(80px) scale(0.92); filter: blur(4px); }
+        .invitation-emerging { animation: pageEmerge 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        @keyframes pageEmerge {
+            0% { opacity: 0; transform: translateY(80px) scale(0.92); filter: blur(4px); }
+            50% { opacity: 1; filter: blur(0); }
+            100% { opacity: 1; transform: none; filter: blur(0); }
+        }
+
+        /* ====== PANTALLA DE BIENVENIDA: GRANERO ====== */
+        .wood-wall {
+            background-color: #5e4029;
+            background-image:
+                var(--noise),
+                repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 62px, rgba(30, 16, 8, 0.55) 62px 64px),
+                repeating-linear-gradient(90deg, #6e4b31 0 32px, #654429 32px 64px),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 3px, rgba(0,0,0,0.03) 3px 7px);
+        }
+        .wood-wall::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 45%, rgba(255, 196, 110, 0.18) 0%, rgba(20, 10, 4, 0.55) 80%);
+            pointer-events: none;
+        }
+
+        .hanging-sign {
+            position: relative;
+            z-index: 30;
+            transform-origin: top center;
+            animation: signSwing 4.5s ease-in-out infinite;
+            transition: opacity .5s ease, transform .5s ease;
+        }
+        @keyframes signSwing {
+            0%, 100% { transform: rotate(-1.6deg); }
+            50% { transform: rotate(1.6deg); }
+        }
+        .sign-plank {
+            background:
+                var(--noise),
+                repeating-linear-gradient(0deg, rgba(0,0,0,0.04) 0 2px, rgba(255,255,255,0.03) 2px 5px),
+                linear-gradient(180deg, #e9d6b0 0%, #dcc394 100%);
+            border: 3px solid #7a5534;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.45), inset 0 0 18px rgba(122, 85, 52, 0.35);
+            border-radius: 6px;
+            position: relative;
+        }
+        .sign-plank::before, .sign-plank::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #c9c3b8, #5d5850);
+        }
+        .sign-plank::before { left: 9px; }
+        .sign-plank::after { right: 9px; }
+
+        .barn-stage {
+            position: relative;
+            z-index: 20;
+            width: 270px;
+            transition: transform 1s cubic-bezier(0.55, 0, 0.6, 1), opacity 0.9s ease;
+        }
+        .barn-stage.is-entering { transform: scale(3.2) translateY(12px); opacity: 0; }
+
+        .barn-roof { display: block; width: 100%; height: auto; margin-bottom: -2px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+
+        .barn-frame {
+            position: relative;
+            height: 280px;
+            perspective: 1100px;
+            background: #3a2215;
+            border: 10px solid #efe2c6;
+            border-top-width: 8px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), inset 0 0 0 2px #c9b48c;
+        }
+
+        .barn-inside {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at 50% 40%, #fff3d1 0%, #f6d892 35%, #c98f45 75%, #6b4325 100%);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .barn-door {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 1.35s cubic-bezier(0.65, 0, 0.35, 1);
+            box-shadow: 0 0 18px rgba(0,0,0,0.35);
+        }
+        .barn-door svg { display: block; width: 100%; height: 100%; }
+        .barn-door.left { left: 0; transform-origin: left center; }
+        .barn-door.right { right: 0; transform-origin: right center; }
+        .barn-stage.is-open .barn-door.left { transform: rotateY(-108deg); }
+        .barn-stage.is-open .barn-door.right { transform: rotateY(108deg); }
+
+        .door-handle {
+            position: absolute;
+            top: 50%;
+            width: 18px; height: 18px;
+            margin-top: -9px;
+            border-radius: 50%;
+            border: 3px solid #2b2b2b;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.5);
+        }
+        .barn-door.left .door-handle { right: 10px; }
+        .barn-door.right .door-handle { left: 10px; }
+
+        /* Botón tipo etiqueta de cuero */
+        .leather-btn {
+            position: relative;
+            background: linear-gradient(180deg, #8b4a2b 0%, #6f3820 100%);
+            color: #f7e9cc;
+            border-radius: 10px;
+            padding: 0.95rem 2rem;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+            transition: transform .25s ease, box-shadow .25s ease, opacity .4s ease;
+        }
+        .leather-btn::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border: 1.5px dashed rgba(247, 233, 204, 0.6);
+            border-radius: 7px;
+            pointer-events: none;
+        }
+        .leather-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(0,0,0,0.45); }
+        .leather-btn:active { transform: scale(0.97); }
+
+        .welcome-fade { opacity: 0 !important; pointer-events: none; transform: translateY(-10px); }
+
+        /* ====== LUCES COLGANTES ====== */
+        .bulb { animation: bulbGlow 2.6s ease-in-out infinite; }
+        @keyframes bulbGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.55; }
+        }
+
+        /* ====== DECORACIONES ====== */
+        .bouquet { position: absolute; pointer-events: none; z-index: 5; }
+        .bouquet-tl { top: -6px; left: -6px; width: 62%; animation: swayTL 7s ease-in-out infinite; transform-origin: top left; }
+        .bouquet-br { bottom: -6px; right: -6px; width: 62%; animation: swayBR 7.5s ease-in-out infinite; transform-origin: bottom right; }
+        @keyframes swayTL {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(1.6deg) translate(2px, 3px); }
+        }
+        @keyframes swayBR {
+            0%, 100% { transform: rotate(180deg); }
+            50% { transform: rotate(178.4deg) translate(2px, 3px); }
+        }
+
+        .firefly {
+            position: absolute;
+            border-radius: 9999px;
+            background: #ffd27a;
+            box-shadow: 0 0 6px 2px rgba(255, 196, 92, 0.65);
+            pointer-events: none;
+            animation: fireflyFloat ease-in-out infinite;
+        }
+        @keyframes fireflyFloat {
+            0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+            25% { opacity: 0.85; transform: translate(8px, -22px) scale(1); }
+            60% { opacity: 0.55; transform: translate(-6px, -58px) scale(0.85); }
+            100% { transform: translate(4px, -95px) scale(0.3); opacity: 0; }
+        }
+
+        /* Cuerda separadora */
+        .rope {
+            height: 6px;
+            border-radius: 6px;
+            background: repeating-linear-gradient(-55deg, #c9a66b 0 4px, #94703f 4px 6px, #dcc08c 6px 9px);
+            box-shadow: 0 1px 2px rgba(62, 38, 25, 0.25);
+        }
+
+        /* Tarjeta de papel con costura */
+        .paper-card {
+            background: rgba(251, 246, 236, 0.92);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(91, 58, 41, 0.12), 0 0 0 1px rgba(184, 146, 90, 0.45);
+            position: relative;
+        }
+        .paper-card::before {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border: 1.5px dashed rgba(165, 83, 46, 0.4);
+            border-radius: 9px;
+            pointer-events: none;
+        }
+
+        /* Tablas de madera para contador */
+        .wood-tile {
+            background:
+                var(--noise),
+                repeating-linear-gradient(8deg, rgba(0,0,0,0.05) 0 2px, rgba(255,255,255,0.04) 2px 6px),
+                linear-gradient(180deg, #7a5233 0%, #5e3d26 100%);
+            color: #f7e9cc;
+            border-radius: 8px;
+            box-shadow: 0 6px 14px rgba(62, 38, 25, 0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+            position: relative;
+        }
+        .wood-tile::before, .wood-tile::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ddd5c6, #6d655a);
+        }
+        .wood-tile::before { left: 5px; }
+        .wood-tile::after { right: 5px; }
+
+        .icon-ring {
+            width: 4rem; height: 4rem;
+            border-radius: 9999px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--cream);
+            border: 2px solid var(--twine);
+            box-shadow: 0 0 0 5px rgba(239, 227, 204, 0.9), 0 0 0 6px rgba(184, 146, 90, 0.45);
+            animation: iconFloat 3.6s ease-in-out infinite;
+        }
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .btn-map {
+            display: inline-flex; align-items: center; gap: .6rem;
+            border: 1.5px solid var(--rust);
+            color: var(--rust);
+            padding: .7rem 1.8rem;
+            border-radius: 9999px;
+            font-family: 'Rye', serif;
+            font-size: .68rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            transition: all .3s ease;
+        }
+        .btn-map:hover { background: var(--rust); color: var(--cream); box-shadow: 0 6px 16px rgba(165, 83, 46, 0.3); }
+
+        /* Etiqueta personalizada de invitado */
+        .guest-tag {
+            background: linear-gradient(180deg, #e2c99c 0%, #d4b47d 100%);
+            border-radius: 6px 6px 6px 6px;
+            clip-path: polygon(14% 0, 86% 0, 100% 22%, 100% 100%, 0 100%, 0 22%);
+            box-shadow: 0 8px 18px rgba(62, 38, 25, 0.25);
+            position: relative;
+        }
+        .guest-tag .hole {
+            position: absolute;
+            top: 9px; left: 50%;
+            width: 12px; height: 12px;
+            margin-left: -6px;
+            border-radius: 50%;
+            background: var(--paper);
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.35);
+        }
+
+        /* Línea de tiempo */
+        .timeline { position: relative; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 50%;
+            width: 4px; margin-left: -2px;
+            border-radius: 4px;
+            background: repeating-linear-gradient(-55deg, #c9a66b 0 4px, #94703f 4px 6px, #dcc08c 6px 9px);
+        }
+
+        /* ====== REVEAL ====== */
+        .reveal { opacity: 0; transition: opacity .9s cubic-bezier(0.22,1,0.36,1), transform .9s cubic-bezier(0.22,1,0.36,1); will-change: opacity, transform; }
+        .reveal-up { transform: translateY(34px); }
+        .reveal-scale { transform: scale(0.9); }
+        .reveal-left { transform: translateX(-30px); }
+        .reveal-right { transform: translateX(30px); }
+        .reveal.is-visible { opacity: 1; transform: none; }
+        .delay-100 { transition-delay: .1s; }
+        .delay-200 { transition-delay: .2s; }
+        .delay-300 { transition-delay: .3s; }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #a5532e 0%, #7a2e2e 100%);
+            color: #fbf6ec;
+            padding: 1rem 2.2rem;
+            border-radius: 9999px;
+            font-family: 'Rye', serif;
+            font-size: .75rem;
+            letter-spacing: .12em;
+            box-shadow: 0 8px 22px rgba(122, 46, 46, 0.35);
+            transition: all .3s ease;
+        }
+        .btn-confirm:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(122, 46, 46, 0.45); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-hidden">
+
+    <!-- ====== SPRITE SVG (DECORACIONES COUNTRY DIBUJADAS A MANO) ====== -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <radialGradient id="sfCenter" cx="45%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#7a4d26"/>
+                <stop offset="70%" stop-color="#4a2c16"/>
+                <stop offset="100%" stop-color="#2e1a0c"/>
+            </radialGradient>
+            <linearGradient id="petalGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#e3a01f"/>
+                <stop offset="100%" stop-color="#f8cf4f"/>
+            </linearGradient>
+            <radialGradient id="bulbGrad" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#fffbe6"/>
+                <stop offset="60%" stop-color="#ffd27a"/>
+                <stop offset="100%" stop-color="#f0a53c"/>
+            </radialGradient>
+            <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="3.5" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <path id="petal" d="M0 -15 C7 -24 7.5 -40 0 -49 C-7.5 -40 -7 -24 0 -15Z"/>
+        </defs>
+
+        <!-- Girasol -->
+        <symbol id="sunflower" viewBox="-50 -50 100 100">
+            <g fill="#d48a17" opacity="0.95">
+                <use href="#petal" transform="rotate(11.25)"/><use href="#petal" transform="rotate(33.75)"/>
+                <use href="#petal" transform="rotate(56.25)"/><use href="#petal" transform="rotate(78.75)"/>
+                <use href="#petal" transform="rotate(101.25)"/><use href="#petal" transform="rotate(123.75)"/>
+                <use href="#petal" transform="rotate(146.25)"/><use href="#petal" transform="rotate(168.75)"/>
+                <use href="#petal" transform="rotate(191.25)"/><use href="#petal" transform="rotate(213.75)"/>
+                <use href="#petal" transform="rotate(236.25)"/><use href="#petal" transform="rotate(258.75)"/>
+                <use href="#petal" transform="rotate(281.25)"/><use href="#petal" transform="rotate(303.75)"/>
+                <use href="#petal" transform="rotate(326.25)"/><use href="#petal" transform="rotate(348.75)"/>
+            </g>
+            <g fill="url(#petalGrad)" stroke="#d9951c" stroke-width="0.6">
+                <use href="#petal"/><use href="#petal" transform="rotate(22.5)"/>
+                <use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(67.5)"/>
+                <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(112.5)"/>
+                <use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(157.5)"/>
+                <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(202.5)"/>
+                <use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(247.5)"/>
+                <use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(292.5)"/>
+                <use href="#petal" transform="rotate(315)"/><use href="#petal" transform="rotate(337.5)"/>
+            </g>
+            <circle r="18" fill="url(#sfCenter)"/>
+            <circle r="13" fill="none" stroke="#9a6532" stroke-width="1.6" stroke-dasharray="1.4 2.6"/>
+            <circle r="8" fill="none" stroke="#b07a3d" stroke-width="1.4" stroke-dasharray="1.2 2.2"/>
+        </symbol>
+
+        <!-- Rosa terracota -->
+        <symbol id="rose" viewBox="-20 -20 40 40">
+            <circle r="18" fill="#a5532e"/>
+            <circle r="18" fill="none" stroke="#7d3a1f" stroke-width="1"/>
+            <path d="M-12 4 C-12 -10 10 -12 12 0 C13 9 0 14 -6 8 C-11 3 -5 -6 3 -4 C8 -2 6 5 1 5 C-2 5 -3 1 0 0" fill="none" stroke="#6e2f17" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M-15 -6 C-10 -16 6 -18 14 -9" fill="none" stroke="#c46c42" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+
+        <!-- Espiga de trigo (base en la parte inferior, apunta hacia arriba) -->
+        <symbol id="wheat" viewBox="0 0 40 170">
+            <path d="M20 170 Q23 115 20 30" fill="none" stroke="#b08a4e" stroke-width="2.2" stroke-linecap="round"/>
+            <g fill="#d9b26a" stroke="#a67c3d" stroke-width="0.7">
+                <ellipse cx="20" cy="10" rx="4.2" ry="9"/>
+                <ellipse cx="14" cy="22" rx="4.2" ry="9" transform="rotate(-28 14 22)"/>
+                <ellipse cx="26" cy="27" rx="4.2" ry="9" transform="rotate(28 26 27)"/>
+                <ellipse cx="14" cy="36" rx="4.2" ry="9" transform="rotate(-28 14 36)"/>
+                <ellipse cx="26" cy="41" rx="4.2" ry="9" transform="rotate(28 26 41)"/>
+                <ellipse cx="14" cy="50" rx="4.2" ry="9" transform="rotate(-28 14 50)"/>
+                <ellipse cx="26" cy="55" rx="4.2" ry="9" transform="rotate(28 26 55)"/>
+                <ellipse cx="15" cy="64" rx="4" ry="8.5" transform="rotate(-28 15 64)"/>
+                <ellipse cx="25" cy="69" rx="4" ry="8.5" transform="rotate(28 25 69)"/>
+            </g>
+            <g stroke="#c9a66b" stroke-width="0.7" stroke-linecap="round">
+                <line x1="20" y1="2" x2="20" y2="-8"/>
+                <line x1="11" y1="15" x2="4" y2="4"/>
+                <line x1="29" y1="20" x2="36" y2="9"/>
+                <line x1="11" y1="29" x2="3" y2="19"/>
+                <line x1="29" y1="34" x2="37" y2="24"/>
+            </g>
+        </symbol>
+
+        <!-- Rama de eucalipto -->
+        <symbol id="euca" viewBox="0 0 70 160">
+            <path d="M35 160 Q28 90 40 5" fill="none" stroke="#6f7f58" stroke-width="2" stroke-linecap="round"/>
+            <g fill="#9fb08a" stroke="#7d8e67" stroke-width="0.8">
+                <circle cx="22" cy="132" r="10"/><circle cx="47" cy="118" r="10"/>
+                <circle cx="20" cy="98" r="9.5"/><circle cx="48" cy="84" r="9"/>
+                <circle cx="24" cy="64" r="8.5"/><circle cx="50" cy="52" r="8"/>
+                <circle cx="29" cy="34" r="7"/><circle cx="50" cy="22" r="6.5"/>
+                <circle cx="38" cy="8" r="5.5"/>
+            </g>
+            <g fill="#b9c6a6" opacity="0.6">
+                <circle cx="19" cy="129" r="4"/><circle cx="44" cy="115" r="4"/><circle cx="18" cy="95" r="3.5"/><circle cx="46" cy="81" r="3.5"/>
+            </g>
+        </symbol>
+
+        <!-- Hoja (base abajo) -->
+        <symbol id="leaf" viewBox="0 0 24 60">
+            <path d="M12 60 Q-4 32 12 0 Q28 32 12 60Z" fill="#7f9163" stroke="#5f7047" stroke-width="0.8"/>
+            <path d="M12 58 Q11 30 12 4" fill="none" stroke="#5f7047" stroke-width="0.8"/>
+        </symbol>
+
+        <!-- Herradura (abierta hacia arriba) -->
+        <symbol id="horseshoe" viewBox="0 0 60 64">
+            <path d="M13 6 C2 30 8 58 30 58 C52 58 58 30 47 6" fill="none" stroke="#7a756d" stroke-width="10" stroke-linecap="round"/>
+            <path d="M13 6 C2 30 8 58 30 58 C52 58 58 30 47 6" fill="none" stroke="#a9a49a" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+            <g fill="#3d3a35">
+                <circle cx="11" cy="20" r="1.6"/><circle cx="9.5" cy="32" r="1.6"/><circle cx="13" cy="44" r="1.6"/>
+                <circle cx="49" cy="20" r="1.6"/><circle cx="50.5" cy="32" r="1.6"/><circle cx="47" cy="44" r="1.6"/>
+            </g>
+        </symbol>
+
+        <!-- Ramillete de esquina (esquina en 0,0) -->
+        <symbol id="bouquet" viewBox="0 0 320 320">
+            <use href="#euca" x="-35" y="-160" width="70" height="160" transform="translate(8 8) rotate(102) scale(1.35)"/>
+            <use href="#euca" x="-35" y="-160" width="70" height="160" transform="translate(8 8) rotate(166) scale(1.3)"/>
+            <use href="#euca" x="-35" y="-160" width="70" height="160" transform="translate(30 10) rotate(124) scale(1.05)"/>
+            <use href="#wheat" x="-20" y="-170" width="40" height="170" transform="translate(10 10) rotate(116) scale(1.3)"/>
+            <use href="#wheat" x="-20" y="-170" width="40" height="170" transform="translate(10 10) rotate(138) scale(1.45)"/>
+            <use href="#wheat" x="-20" y="-170" width="40" height="170" transform="translate(10 10) rotate(156) scale(1.25)"/>
+            <use href="#leaf" x="-12" y="-60" width="24" height="60" transform="translate(95 60) rotate(96) scale(1.2)"/>
+            <use href="#leaf" x="-12" y="-60" width="24" height="60" transform="translate(60 100) rotate(176) scale(1.25)"/>
+            <use href="#leaf" x="-12" y="-60" width="24" height="60" transform="translate(150 70) rotate(120)"/>
+            <use href="#leaf" x="-12" y="-60" width="24" height="60" transform="translate(75 150) rotate(150)"/>
+            <g fill="#fffaf0" stroke="#d8c7a6" stroke-width="0.8">
+                <circle cx="190" cy="82" r="3"/><circle cx="198" cy="76" r="2.5"/><circle cx="196" cy="88" r="2.6"/><circle cx="205" cy="83" r="2.2"/>
+                <circle cx="84" cy="196" r="3"/><circle cx="76" cy="203" r="2.5"/><circle cx="90" cy="205" r="2.4"/><circle cx="83" cy="213" r="2.2"/>
+                <circle cx="150" cy="150" r="2.6"/><circle cx="158" cy="146" r="2.2"/><circle cx="155" cy="157" r="2.4"/>
+            </g>
+            <g fill="#7a2e2e">
+                <circle cx="128" cy="100" r="4"/><circle cx="135" cy="95" r="3.5"/><circle cx="134" cy="105" r="3.2"/>
+                <circle cx="100" cy="130" r="4"/><circle cx="94" cy="137" r="3.4"/><circle cx="104" cy="139" r="3"/>
+            </g>
+            <use href="#rose" x="132" y="96" width="46" height="46"/>
+            <use href="#rose" x="88" y="140" width="38" height="38"/>
+            <use href="#sunflower" x="128" y="4" width="84" height="84"/>
+            <use href="#sunflower" x="4" y="120" width="70" height="70"/>
+            <use href="#sunflower" x="0" y="0" width="128" height="128"/>
+        </symbol>
+
+        <!-- Separador con espigas y corazón -->
+        <symbol id="divider" viewBox="0 0 160 34">
+            <use href="#wheat" x="-7" y="-58" width="14" height="58" transform="translate(68 17) rotate(-90)"/>
+            <use href="#wheat" x="-7" y="-58" width="14" height="58" transform="translate(92 17) rotate(90)"/>
+            <path d="M80 26 C70 19 69 11 74 9 C77 8 79 10 80 12 C81 10 83 8 86 9 C91 11 90 19 80 26Z" fill="#a5532e"/>
+        </symbol>
+    </svg>
+
+    <!-- ====== PANTALLA DE BIENVENIDA: GRANERO ====== -->
+    <div id="welcome-screen" class="wood-wall fixed inset-0 z-[100] flex flex-col items-center justify-center transition-opacity duration-700 ease-in-out p-4 overflow-hidden">
+        <!-- Luces colgantes -->
+        <svg class="absolute top-0 left-0 w-full z-20 pointer-events-none" viewBox="0 0 450 60" preserveAspectRatio="none" style="height: 70px">
+            <use href="#lights-wire"/>
+        </svg>
+        <div id="welcome-fireflies" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+        <!-- Letrero colgante -->
+        <div id="welcome-sign" class="hanging-sign mb-5 flex flex-col items-center">
+            <div class="flex gap-24 -mb-1">
+                <span class="block w-[2px] h-8 bg-[#c9a66b]"></span>
+                <span class="block w-[2px] h-8 bg-[#c9a66b]"></span>
+            </div>
+            <div class="sign-plank px-8 py-3 text-center">
+                <p class="western-font text-[10px] tracking-[0.3em] uppercase text-[#7a2e2e]">¡Nos casamos!</p>
+                <h1 class="script-font text-5xl text-[#5b3a29] leading-tight whitespace-nowrap"><span data-cfg="novios.novio">Jerson</span> <span class="text-[#a5532e]">&amp;</span> <span data-cfg="novios.novia">Gabriela</span></h1>
+            </div>
+        </div>
+
+        <!-- Granero -->
+        <div id="barn-stage" class="barn-stage">
+            <svg class="barn-roof" viewBox="0 0 270 70" aria-hidden="true">
+                <polygon points="0,70 135,4 270,70" fill="#6a231c" stroke="#efe2c6" stroke-width="6" stroke-linejoin="round"/>
+                <polygon points="38,64 135,16 232,64" fill="none" stroke="#efe2c6" stroke-width="2" opacity="0.6"/>
+                <rect x="104" y="36" width="62" height="20" rx="3" fill="#efe2c6"/>
+                <text x="135" y="50" text-anchor="middle" font-family="Rye, serif" font-size="9" fill="#6a231c" id="roof-year">EST. 2027</text>
+            </svg>
+            <div class="barn-frame">
+                <div class="barn-inside">
+                    <svg viewBox="0 0 60 64" class="w-14 h-14 mb-1 drop-shadow"><use href="#horseshoe"/></svg>
+                    <p class="western-font text-[11px] tracking-[0.25em] text-[#5b3a29] uppercase">Bienvenidos</p>
+                    <p class="script-font text-3xl text-[#7a2e2e]">a nuestra boda</p>
+                </div>
+                <div class="barn-door left">
+                    <svg viewBox="0 0 125 262" preserveAspectRatio="none">
+                        <rect width="125" height="262" fill="#7d2a22"/>
+                        <g stroke="#5e1d17" stroke-width="1.4" opacity="0.8">
+                            <line x1="25" y1="0" x2="25" y2="262"/><line x1="50" y1="0" x2="50" y2="262"/>
+                            <line x1="75" y1="0" x2="75" y2="262"/><line x1="100" y1="0" x2="100" y2="262"/>
+                        </g>
+                        <rect x="5" y="5" width="115" height="252" fill="none" stroke="#efe2c6" stroke-width="10"/>
+                        <line x1="10" y1="10" x2="115" y2="252" stroke="#efe2c6" stroke-width="10"/>
+                        <line x1="115" y1="10" x2="10" y2="252" stroke="#efe2c6" stroke-width="10"/>
+                        <line x1="5" y1="131" x2="120" y2="131" stroke="#efe2c6" stroke-width="8"/>
+                    </svg>
+                    <span class="door-handle"></span>
+                </div>
+                <div class="barn-door right">
+                    <svg viewBox="0 0 125 262" preserveAspectRatio="none">
+                        <rect width="125" height="262" fill="#7d2a22"/>
+                        <g stroke="#5e1d17" stroke-width="1.4" opacity="0.8">
+                            <line x1="25" y1="0" x2="25" y2="262"/><line x1="50" y1="0" x2="50" y2="262"/>
+                            <line x1="75" y1="0" x2="75" y2="262"/><line x1="100" y1="0" x2="100" y2="262"/>
+                        </g>
+                        <rect x="5" y="5" width="115" height="252" fill="none" stroke="#efe2c6" stroke-width="10"/>
+                        <line x1="10" y1="10" x2="115" y2="252" stroke="#efe2c6" stroke-width="10"/>
+                        <line x1="115" y1="10" x2="10" y2="252" stroke="#efe2c6" stroke-width="10"/>
+                        <line x1="5" y1="131" x2="120" y2="131" stroke="#efe2c6" stroke-width="8"/>
+                    </svg>
+                    <span class="door-handle"></span>
+                </div>
+            </div>
+        </div>
+
+        <button id="btn-abrir" onclick="abrirInvitacion()" class="leather-btn relative z-30 mt-7 flex items-center gap-3 cursor-pointer">
+            <i class="fa-solid fa-hat-cowboy text-[#e8c98a]"></i>
+            <span class="western-font text-xs tracking-[0.2em] uppercase">Abrir invitación</span>
+        </button>
+        <p id="welcome-guest" class="relative z-30 mt-4 text-[#f3e3c3] italic text-base hidden"></p>
+    </div>
+
+    <!-- ====== INVITACIÓN PRINCIPAL ====== -->
+    <div id="main-invitation" class="invitation-container invitation-pre-open">
+        <div id="fireflies" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+        <svg class="bouquet bouquet-tl" viewBox="0 0 320 320" aria-hidden="true"><use href="#bouquet"/></svg>
+        <svg class="bouquet bouquet-br" viewBox="0 0 320 320" aria-hidden="true"><use href="#bouquet"/></svg>
+
+        <div class="relative z-20">
+
+            <!-- ====== PORTADA ====== -->
+            <section class="relative flex flex-col items-center justify-center min-h-[100vh] text-center px-6 pt-28 pb-24">
+                <svg class="absolute top-0 left-0 w-full pointer-events-none" viewBox="0 0 450 60" preserveAspectRatio="none" style="height:60px"><use href="#lights-wire"/></svg>
+
+                <p class="western-font text-[11px] tracking-[0.35em] uppercase text-rust mb-3 reveal reveal-up">¡Nos casamos!</p>
+
+                <div class="reveal reveal-scale delay-100">
+                    <h1 class="script-font text-[5.2rem] leading-[0.95] text-brown" data-cfg="novios.novio">Jerson</h1>
+                    <div class="flex items-center justify-center gap-3 my-1">
+                        <span class="w-12 h-[1px] bg-[#b8925a]"></span>
+                        <span class="script-font text-5xl text-rust leading-none">&amp;</span>
+                        <span class="w-12 h-[1px] bg-[#b8925a]"></span>
+                    </div>
+                    <h1 class="script-font text-[5.2rem] leading-[0.95] text-brown" data-cfg="novios.novia">Gabriela</h1>
+                </div>
+
+                <p class="serif-font italic text-lg leading-relaxed text-brown/90 px-2 mt-6 mb-8 reveal reveal-up delay-200" data-cfg="frase"></p>
+
+                <div class="w-full flex flex-col items-center mb-6 reveal reveal-up delay-300">
+                    <div class="western-font text-base tracking-[0.25em] text-rust mb-2 uppercase"><span data-cfg="fechaTexto.mes"></span> · <span data-cfg="fechaTexto.anio"></span></div>
+                    <div class="flex items-center justify-center w-full max-w-[330px]">
+                        <div class="flex-1 text-center py-2 border-t-2 border-b-2 border-[#b8925a] mx-2">
+                            <span class="western-font text-xs tracking-widest text-brown uppercase" data-cfg="fechaTexto.diaSemana"></span>
+                        </div>
+                        <div class="px-2"><span class="script-font text-7xl text-burgundy leading-none" data-cfg="fechaTexto.dia"></span></div>
+                        <div class="flex-1 text-center py-2 border-t-2 border-b-2 border-[#b8925a] mx-2">
+                            <span class="western-font text-xs tracking-widest text-brown" data-cfg="fechaTexto.hora"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etiqueta personalizada (solo con link ?i=id) -->
+                <div id="guest-tag" class="guest-tag hidden w-64 pt-7 pb-4 px-5 mt-2 reveal reveal-up delay-300">
+                    <span class="hole"></span>
+                    <p class="western-font text-[9px] tracking-[0.25em] uppercase text-[#7a2e2e]">Esta invitación es para</p>
+                    <p id="guest-tag-name" class="script-font text-3xl text-brown leading-tight mt-1"></p>
+                    <p class="text-sm text-brown/80 mt-1"><span id="guest-tag-passes" class="font-bold"></span></p>
+                </div>
+
+                <div class="mt-6 animate-bounce text-rust"><i class="fa-solid fa-chevron-down"></i></div>
+            </section>
+
+            <!-- ====== VERSÍCULO ====== -->
+            <section class="py-8 px-6 text-center reveal reveal-up">
+                <div class="paper-card p-7 mx-auto max-w-sm">
+                    <svg viewBox="0 0 60 64" class="w-10 h-10 mx-auto mb-3"><use href="#horseshoe"/></svg>
+                    <p class="script-font text-[2.1rem] text-brown leading-snug mb-3" data-cfg="versiculo.texto"></p>
+                    <div class="rope w-14 mx-auto mb-3"></div>
+                    <p class="western-font text-[11px] tracking-[0.25em] uppercase text-rust" data-cfg="versiculo.cita"></p>
+                </div>
+            </section>
+
+            <div class="flex justify-center my-6 reveal reveal-scale"><svg viewBox="0 0 160 34" class="w-40 h-9"><use href="#divider"/></svg></div>
+
+            <!-- ====== CUENTA REGRESIVA ====== -->
+            <section class="py-8 text-center px-6 reveal reveal-up">
+                <p class="western-font text-[11px] tracking-[0.3em] uppercase text-sage mb-2">Cuenta regresiva</p>
+                <h3 class="script-font text-5xl text-brown mb-7">Tan solo faltan...</h3>
+                <div class="grid grid-cols-4 gap-2.5 max-w-xs mx-auto">
+                    <div class="wood-tile py-3 px-1 flex flex-col items-center"><span id="cd-days" class="western-font text-2xl">00</span><span class="text-[11px] tracking-widest uppercase text-[#e8c98a] mt-1 font-semibold">Días</span></div>
+                    <div class="wood-tile py-3 px-1 flex flex-col items-center"><span id="cd-hours" class="western-font text-2xl">00</span><span class="text-[11px] tracking-widest uppercase text-[#e8c98a] mt-1 font-semibold">Horas</span></div>
+                    <div class="wood-tile py-3 px-1 flex flex-col items-center"><span id="cd-minutes" class="western-font text-2xl">00</span><span class="text-[11px] tracking-widest uppercase text-[#e8c98a] mt-1 font-semibold">Min</span></div>
+                    <div class="wood-tile py-3 px-1 flex flex-col items-center"><span id="cd-seconds" class="western-font text-2xl">00</span><span class="text-[11px] tracking-widest uppercase text-[#e8c98a] mt-1 font-semibold">Seg</span></div>
+                </div>
+            </section>
+
+            <div class="flex justify-center my-6 reveal reveal-scale"><svg viewBox="0 0 160 34" class="w-40 h-9"><use href="#divider"/></svg></div>
+
+            <!-- ====== PADRES ====== -->
+            <section class="py-10 text-center px-6 reveal reveal-up">
+                <h3 class="western-font text-xs tracking-[0.25em] uppercase mb-8 text-sage">Con la bendición de nuestros padres</h3>
+                <div class="grid grid-cols-1 gap-8">
+                    <div class="reveal reveal-left delay-100">
+                        <p class="text-xs tracking-[0.3em] uppercase text-rust font-semibold mb-1">Padres del novio</p>
+                        <p class="script-font text-4xl text-brown" data-cfg="padres.novio.0"></p>
+                        <p class="script-font text-2xl text-rust leading-none">&amp;</p>
+                        <p class="script-font text-4xl text-brown" data-cfg="padres.novio.1"></p>
+                    </div>
+                    <div class="rope w-16 mx-auto"></div>
+                    <div class="reveal reveal-right delay-200">
+                        <p class="text-xs tracking-[0.3em] uppercase text-rust font-semibold mb-1">Padres de la novia</p>
+                        <p class="script-font text-4xl text-brown" data-cfg="padres.novia.0"></p>
+                        <p class="script-font text-2xl text-rust leading-none">&amp;</p>
+                        <p class="script-font text-4xl text-brown" data-cfg="padres.novia.1"></p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="flex justify-center my-6 reveal reveal-scale"><svg viewBox="0 0 160 34" class="w-40 h-9"><use href="#divider"/></svg></div>
+
+            <!-- ====== CEREMONIA ====== -->
+            <section class="py-10 text-center px-6 reveal reveal-up">
+                <h2 class="script-font text-6xl text-brown mb-6">Ceremonia</h2>
+                <div class="icon-ring mx-auto mb-6"><i class="fa-solid fa-church text-2xl text-rust"></i></div>
+                <div class="text-lg leading-relaxed text-brown mb-6">
+                    <p class="font-bold text-xl" data-cfg="ceremonia.lugar"></p>
+                    <p class="italic" data-cfg="ceremonia.detalle"></p>
+                    <p class="western-font text-sm tracking-wider text-rust mt-1" data-cfg="ceremonia.hora"></p>
+                    <p class="text-base text-brown/70 mt-1" data-cfg="ceremonia.direccion"></p>
+                </div>
+                <a data-cfg-href="ceremonia.mapa" href="#" target="_blank" rel="noopener" class="btn-map">Ver ubicación <i class="fa-solid fa-map-location-dot"></i></a>
+            </section>
+
+            <div class="flex justify-center my-6 reveal reveal-scale"><svg viewBox="0 0 160 34" class="w-40 h-9"><use href="#divider"/></svg></div>
+
+            <!-- ====== RECEPCIÓN ====== -->
+            <section class="py-10 text-center px-6 reveal reveal-up">
+                <h2 class="script-font text-6xl text-brown mb-6">Recepción</h2>
+                <div class="icon-ring mx-auto mb-6"><i class="fa-solid fa-champagne-glasses text-2xl text-rust"></i></div>
+                <div class="text-lg leading-relaxed text-brown mb-6">
+                    <p class="font-bold text-xl" data-cfg="recepcion.lugar"></p>
+                    <p class="italic" data-cfg="recepcion.detalle"></p>
+                    <p class="western-font text-sm tracking-wider text-rust mt-1" data-cfg="recepcion.hora"></p>
+                    <p class="text-base text-brown/70 mt-1" data-cfg="recepcion.direccion"></p>
+                </div>
+                <a data-cfg-href="recepcion.mapa" href="#" target="_blank" rel="noopener" class="btn-map">Ver ubicación <i class="fa-solid fa-map-location-dot"></i></a>
+            </section>
+
+            <div class="flex justify-center my-6 reveal reveal-scale"><svg viewBox="0 0 160 34" class="w-40 h-9"><use href="#divider"/></svg></div>
+
+            <!-- ====== ITINERARIO ====== -->
+            <section class="py-10 px-6 reveal reveal-up">
+                <h2 class="script-font text-6xl text-brown mb-8 text-center">Itinerario</h2>
+                <div id="timeline" class="timeline max-w-sm mx-auto flex flex-col gap-7"></div>
+            </section>
+
+            <div class="flex justify-center my-6 reveal reveal-scale"><svg viewBox="0 0 160 34" class="w-40 h-9"><use href="#divider"/></svg></div>
+
+            <!-- ====== VESTIMENTA ====== -->
+            <section class="py-10 text-center px-6 reveal reveal-up">
+                <h2 class="script-font text-6xl text-brown mb-6">Código de Vestimenta</h2>
+                <div class="flex justify-center gap-5 mb-5">
+                    <div class="icon-ring"><i class="fa-solid fa-hat-cowboy text-2xl text-rust"></i></div>
+                    <div class="icon-ring" style="animation-delay:.6s">
+                        <!-- Bota vaquera -->
+                        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="#a5532e"><path d="M22 4h18l-1 22c0 3 2 5 5 6l9 4c4 2 7 5 7 10v6H40l-4-4H18l-2 4H8l3-18c1-5 2-9 3-13L16 4h6z"/><path d="M21 12h17M20 18h18" stroke="#fbf6ec" stroke-width="1.6" fill="none" stroke-dasharray="2 2"/></svg>
+                    </div>
+                </div>
+                <p class="western-font text-xl tracking-[0.12em] text-burgundy uppercase mb-3" data-cfg="vestimenta.titulo"></p>
+                <p class="text-lg leading-relaxed text-brown mb-4 px-2" data-cfg="vestimenta.descripcion"></p>
+                <p class="text-xs tracking-[0.25em] uppercase text-sage font-bold mb-2">Paleta sugerida</p>
+                <div id="paleta" class="flex justify-center gap-2 mb-4"></div>
+                <p class="italic text-base text-rust" data-cfg="vestimenta.nota"></p>
+            </section>
+
+            <div class="flex justify-center my-6 reveal reveal-scale"><svg viewBox="0 0 160 34" class="w-40 h-9"><use href="#divider"/></svg></div>
+
+            <!-- ====== REGALOS ====== -->
+            <section class="py-10 text-center px-6 reveal reveal-up">
+                <h2 class="script-font text-6xl text-brown mb-6">Mesa de Regalos</h2>
+                <div class="icon-ring mx-auto mb-6"><i class="fa-solid fa-envelope-open-text text-2xl text-rust"></i></div>
+                <div class="paper-card p-6 max-w-sm mx-auto">
+                    <p class="text-lg leading-relaxed text-brown mb-3" data-cfg="regalos.texto"></p>
+                    <p class="text-xs font-bold tracking-[0.2em] uppercase text-rust" data-cfg="regalos.nota"></p>
+                </div>
+            </section>
+
+            <!-- ====== RSVP ====== -->
+            <section class="py-14 text-center px-6 pb-48 reveal reveal-up">
+                <svg viewBox="0 0 60 64" class="w-12 h-12 mx-auto mb-3"><use href="#horseshoe"/></svg>
+                <div class="script-font text-6xl text-brown mb-3">¡Te esperamos!</div>
+                <p class="text-lg text-brown/80 mb-1">Por favor confirma tu asistencia antes del</p>
+                <p class="western-font text-sm tracking-wider text-rust mb-8" data-cfg="confirmacion.fechaLimite"></p>
+                <button onclick="abrirModal()" class="btn-confirm uppercase cursor-pointer"><i class="fa-brands fa-whatsapp mr-2"></i>Confirmar asistencia</button>
+                <p class="western-font text-sm text-sage tracking-wider mt-10" data-cfg="novios.hashtag"></p>
+            </section>
+        </div>
+    </div>
+
+    <!-- Luces (símbolo usado arriba) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="lights-wire" viewBox="0 0 450 60">
+            <path d="M0 8 Q112 45 225 12 Q337 45 450 8" fill="none" stroke="#2e2118" stroke-width="1.6"/>
+            <g filter="url(#glow)">
+                <g class="bulb"><rect x="43" y="18" width="4" height="5" fill="#3a2a1d"/><ellipse cx="45" cy="28" rx="4.5" ry="6" fill="url(#bulbGrad)"/></g>
+                <g class="bulb" style="animation-delay:.4s"><rect x="88" y="24.5" width="4" height="5" fill="#3a2a1d"/><ellipse cx="90" cy="34.5" rx="4.5" ry="6" fill="url(#bulbGrad)"/></g>
+                <g class="bulb" style="animation-delay:.9s"><rect x="133" y="25.5" width="4" height="5" fill="#3a2a1d"/><ellipse cx="135" cy="35.5" rx="4.5" ry="6" fill="url(#bulbGrad)"/></g>
+                <g class="bulb" style="animation-delay:1.3s"><rect x="178" y="20.5" width="4" height="5" fill="#3a2a1d"/><ellipse cx="180" cy="30.5" rx="4.5" ry="6" fill="url(#bulbGrad)"/></g>
+                <g class="bulb" style="animation-delay:.2s"><rect x="223" y="11" width="4" height="5" fill="#3a2a1d"/><ellipse cx="225" cy="21" rx="4.5" ry="6" fill="url(#bulbGrad)"/></g>
+                <g class="bulb" style="animation-delay:1.1s"><rect x="268" y="20.5" width="4" height="5" fill="#3a2a1d"/><ellipse cx="270" cy="30.5" rx="4.5" ry="6" fill="url(#bulbGrad)"/></g>
+                <g class="bulb" style="animation-delay:.6s"><rect x="313" y="25.5" width="4" height="5" fill="#3a2a1d"/><ellipse cx="315" cy="35.5" rx="4.5" ry="6" fill="url(#bulbGrad)"/></g>
+                <g class="bulb" style="animation-delay:1.6s"><rect x="358" y="24.5" width="4" height="5" fill="#3a2a1d"/><ellipse cx="360" cy="34.5" rx="4.5" ry="6" fill="url(#bulbGrad)"/></g>
+                <g class="bulb" style="animation-delay:.8s"><rect x="403" y="18" width="4" height="5" fill="#3a2a1d"/><ellipse cx="405" cy="28" rx="4.5" ry="6" fill="url(#bulbGrad)"/></g>
+            </g>
+        </symbol>
+    </svg>
+
+    <!-- Música -->
+    <audio id="bg-music" loop preload="auto"></audio>
+    <button id="floating-music-btn" onclick="toggleMusic(event)" class="fixed bottom-6 right-6 w-12 h-12 bg-[#fbf6ec] border-2 border-[#a5532e] text-[#a5532e] rounded-full shadow-lg flex items-center justify-center z-50 transition-all duration-500 opacity-0 pointer-events-none translate-y-4" aria-label="Música">
+        <i id="music-btn-icon" class="fa-solid fa-volume-xmark text-lg"></i>
+    </button>
+
+    <!-- ====== MODAL DE CONFIRMACIÓN ====== -->
+    <div id="modalConfirmacion" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-[#fbf6ec] w-full max-w-md rounded-2xl shadow-2xl p-6 sm:p-8 relative border-2 border-[#b8925a]">
+            <button onclick="cerrarModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-[#9b7b5c] hover:bg-[#efe3cc] cursor-pointer" aria-label="Cerrar"><i class="fa-solid fa-times text-lg"></i></button>
+
+            <h3 class="script-font text-5xl mb-1 text-center text-brown">Confirmar Asistencia</h3>
+            <p class="text-base text-[#8a6a50] text-center mb-5 italic">Busca tu nombre en la lista de invitados</p>
+
+            <!-- Paso 1: búsqueda -->
+            <div id="paso-busqueda">
+                <div class="relative mb-3">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#b8925a] text-sm pointer-events-none"></i>
+                    <input type="text" id="inputBusqueda" autocomplete="off" oninput="filtrarInvitados()" placeholder="Escribe tu nombre o apellido..."
+                        class="w-full pl-10 pr-9 py-3 rounded-xl border border-[#b8925a]/70 focus:ring-2 focus:ring-[#a5532e]/30 focus:border-[#a5532e] outline-none text-base text-[#5b3a29] bg-white/70">
+                    <button id="btn-limpiar-busqueda" type="button" onclick="limpiarBusqueda()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#b8925a] cursor-pointer"><i class="fa-solid fa-circle-xmark text-sm"></i></button>
+                </div>
+                <div class="flex items-center justify-between px-1 mb-2">
+                    <span id="contador-resultados" class="western-font text-[9px] tracking-widest uppercase text-[#8a9a6b]">Lista de invitados</span>
+                    <span class="text-sm text-[#a5532e] italic">Toca tu nombre</span>
+                </div>
+                <div id="mensaje-error" class="text-[#7a2e2e] text-sm py-6 px-4 text-center hidden bg-[#7a2e2e]/5 rounded-xl border border-[#7a2e2e]/20">
+                    <i class="fa-regular fa-face-frown text-lg block mb-1"></i>
+                    No encontramos ninguna invitación con ese nombre. Intenta con solo un nombre o apellido.
+                </div>
+                <div id="lista-resultados" class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Paso 2: confirmación -->
+            <div id="paso-confirmacion" class="hidden">
+                <div class="bg-white/70 p-4 rounded-xl border border-[#b8925a]/60 mb-4 text-center">
+                    <p class="western-font text-[9px] tracking-widest uppercase text-[#8a9a6b] mb-1">Invitación para</p>
+                    <p id="nombre-encontrado" class="script-font text-4xl text-brown mb-1"></p>
+                    <div class="rope w-10 mx-auto my-2"></div>
+                    <p class="text-sm text-[#5b3a29] uppercase tracking-wider">Pases disponibles: <span id="pases-totales" class="font-bold text-[#a5532e]"></span></p>
+                </div>
+                <div class="mb-5">
+                    <label for="select-asistentes" class="block text-base text-[#5b3a29] mb-2 font-semibold">¿Cuántas personas asistirán?</label>
+                    <select id="select-asistentes" class="w-full px-4 py-3 rounded-xl border border-[#b8925a]/70 focus:ring-2 focus:ring-[#a5532e]/30 outline-none text-base text-[#5b3a29] bg-white cursor-pointer"></select>
+                </div>
+                <div class="flex gap-2.5">
+                    <button id="btn-cambiar" onclick="volverBusqueda()" class="w-2/5 border border-[#b8925a] text-[#5b3a29] py-3 rounded-xl hover:bg-[#efe3cc] western-font text-[10px] tracking-widest uppercase cursor-pointer">Cambiar</button>
+                    <button onclick="enviarConfirmacion()" class="w-3/5 bg-[#a5532e] hover:bg-[#7a2e2e] text-white py-3 rounded-xl western-font text-[10px] tracking-widest uppercase shadow-md cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i><span>Confirmar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Paso 3: éxito -->
+            <div id="paso-exito" class="hidden text-center py-6">
+                <i class="fa-solid fa-heart text-5xl text-[#a5532e] mb-4"></i>
+                <h4 class="western-font text-lg text-brown mb-2">¡Gracias por confirmar!</h4>
+                <p class="text-[#8a6a50] text-base mb-6">Nos vemos en el rancho para celebrar juntos.</p>
+                <button onclick="cerrarModal()" class="bg-[#a5532e] hover:bg-[#7a2e2e] text-white px-8 py-3 rounded-xl western-font text-[10px] tracking-widest uppercase cursor-pointer">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CFG = window.EVENTO || {};
+        const EVENT_ID = CFG.id || 'boda-jerson-gabriela';
+        const INVITADOS = ((window.INVITADOS_DB || {})[EVENT_ID] || [])
+            .slice().sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+        // --- Utilidades ---
+        function getPath(obj, path) {
+            return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+        }
+        function normalizarTexto(t) {
+            return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        }
+        function plural(n, s, p) { return n === 1 ? s : p; }
+
+        // --- Volcar configuración en la página ---
+        function aplicarConfig() {
+            document.querySelectorAll('[data-cfg]').forEach(el => {
+                const v = getPath(CFG, el.dataset.cfg);
+                if (v !== undefined && v !== null && v !== '') el.textContent = v;
+            });
+            document.querySelectorAll('[data-cfg-href]').forEach(el => {
+                const v = getPath(CFG, el.dataset.cfgHref);
+                if (v) el.href = v;
+            });
+            if (CFG.novios) document.title = `Boda ${CFG.novios.novio} & ${CFG.novios.novia}`;
+            const year = CFG.fechaTexto && CFG.fechaTexto.anio;
+            if (year) document.getElementById('roof-year').textContent = `EST. ${year}`;
+
+            // Itinerario
+            const tl = document.getElementById('timeline');
+            (CFG.itinerario || []).forEach((item, i) => {
+                const left = i % 2 === 0;
+                const row = document.createElement('div');
+                row.className = `relative grid grid-cols-[1fr_auto_1fr] items-center gap-3 reveal ${left ? 'reveal-left' : 'reveal-right'}`;
+                const texto = `<div class="${left ? 'text-right' : 'text-left'}">
+                        <p class="western-font text-xs tracking-wider text-rust"></p>
+                        <p class="text-lg font-semibold text-brown leading-tight"></p>
+                    </div>`;
+                row.innerHTML = `
+                    ${left ? texto : '<div></div>'}
+                    <div class="relative z-10 w-12 h-12 rounded-full bg-[#fbf6ec] border-2 border-[#b8925a] flex items-center justify-center shadow">
+                        <i class="fa-solid ${item.icono || 'fa-star'} text-rust"></i>
+                    </div>
+                    ${left ? '<div></div>' : texto}`;
+                const ps = row.querySelectorAll('p');
+                ps[0].textContent = item.hora;
+                ps[1].textContent = item.titulo;
+                tl.appendChild(row);
+            });
+
+            // Paleta de colores
+            const paleta = document.getElementById('paleta');
+            ((CFG.vestimenta && CFG.vestimenta.colores) || []).forEach(c => {
+                const s = document.createElement('span');
+                s.className = 'w-8 h-8 rounded-full border-2 border-[#fbf6ec] shadow';
+                s.style.background = c;
+                s.style.boxShadow = '0 0 0 1px #b8925a, 0 3px 6px rgba(0,0,0,.15)';
+                paleta.appendChild(s);
+            });
+        }
+
+        // --- Invitado personalizado (?i=id) ---
+        let invitadoLink = null;
+        function detectarInvitado() {
+            const params = new URLSearchParams(location.search);
+            const id = params.get('i') || params.get('invitado');
+            if (!id) return;
+            invitadoLink = INVITADOS.find(g => g.id === id) || null;
+            if (!invitadoLink) return;
+            const n = invitadoLink.pases_totales;
+            document.getElementById('guest-tag').classList.remove('hidden');
+            document.getElementById('guest-tag-name').textContent = invitadoLink.nombre;
+            document.getElementById('guest-tag-passes').textContent = `${n} ${plural(n, 'pase', 'pases')}`;
+            const wg = document.getElementById('welcome-guest');
+            wg.textContent = `Invitación especial para ${invitadoLink.nombre}`;
+            wg.classList.remove('hidden');
+        }
+
+        // --- Modal RSVP ---
+        let invitadoActual = null;
+        const modal = document.getElementById('modalConfirmacion');
+        const pasoBusqueda = document.getElementById('paso-busqueda');
+        const pasoConfirmacion = document.getElementById('paso-confirmacion');
+        const pasoExito = document.getElementById('paso-exito');
+        const inputBusqueda = document.getElementById('inputBusqueda');
+        const btnLimpiar = document.getElementById('btn-limpiar-busqueda');
+        const contador = document.getElementById('contador-resultados');
+        const mensajeError = document.getElementById('mensaje-error');
+        const listaResultados = document.getElementById('lista-resultados');
+
+        function abrirModal() {
+            modal.classList.remove('hidden');
+            if (invitadoLink) {
+                seleccionarInvitado(invitadoLink);
+            } else {
+                volverBusqueda();
+                setTimeout(() => inputBusqueda.focus(), 100);
+            }
+        }
+        function cerrarModal() { modal.classList.add('hidden'); }
+        modal.addEventListener('click', e => { if (e.target === modal) cerrarModal(); });
+
+        function limpiarBusqueda() { inputBusqueda.value = ''; inputBusqueda.focus(); filtrarInvitados(); }
+
+        function renderLista(resultados, termino) {
+            listaResultados.innerHTML = '';
+            if (!resultados.length) {
+                mensajeError.classList.remove('hidden');
+                listaResultados.classList.add('hidden');
+                contador.textContent = '0 coincidencias';
+                return;
+            }
+            mensajeError.classList.add('hidden');
+            listaResultados.classList.remove('hidden');
+            contador.textContent = termino
+                ? `${resultados.length} ${plural(resultados.length, 'coincidencia', 'coincidencias')}`
+                : `Todos los invitados (${resultados.length})`;
+
+            resultados.forEach(inv => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left px-4 py-3 bg-white/70 hover:bg-[#efe3cc] border border-[#b8925a]/40 hover:border-[#a5532e]/60 rounded-xl transition-all flex items-center justify-between group cursor-pointer';
+                const info = document.createElement('div');
+                info.className = 'flex flex-col pr-2';
+                const nm = document.createElement('span');
+                nm.className = 'text-base font-semibold text-[#5b3a29]';
+                nm.textContent = inv.nombre;
+                const ps = document.createElement('span');
+                ps.className = 'text-sm text-[#8a9a6b]';
+                ps.textContent = `${inv.pases_totales} ${plural(inv.pases_totales, 'pase disponible', 'pases disponibles')}`;
+                info.append(nm, ps);
+                const ic = document.createElement('i');
+                ic.className = 'fa-solid fa-chevron-right text-xs text-[#a5532e] group-hover:translate-x-1 transition-transform';
+                btn.append(info, ic);
+                btn.onclick = () => seleccionarInvitado(inv);
+                listaResultados.appendChild(btn);
+            });
+        }
+
+        function filtrarInvitados() {
+            const raw = inputBusqueda.value;
+            const q = normalizarTexto(raw);
+            btnLimpiar.classList.toggle('hidden', !raw.trim());
+            if (!q) return renderLista(INVITADOS, '');
+            const palabras = q.split(/\s+/).filter(Boolean);
+            renderLista(INVITADOS.filter(i => palabras.every(p => normalizarTexto(i.nombre).includes(p))), raw.trim());
+        }
+
+        function seleccionarInvitado(inv) {
+            invitadoActual = inv;
+            pasoBusqueda.classList.add('hidden');
+            pasoExito.classList.add('hidden');
+            pasoConfirmacion.classList.remove('hidden');
+            document.getElementById('btn-cambiar').classList.toggle('hidden', !!invitadoLink);
+            document.getElementById('nombre-encontrado').textContent = inv.nombre;
+            document.getElementById('pases-totales').textContent = inv.pases_totales;
+            const sel = document.getElementById('select-asistentes');
+            sel.innerHTML = '<option value="0">Lo siento, no podremos asistir</option>';
+            for (let i = 1; i <= inv.pases_totales; i++) {
+                sel.innerHTML += `<option value="${i}">${i} ${plural(i, 'persona', 'personas')}</option>`;
+            }
+            sel.value = inv.pases_totales;
+        }
+
+        function volverBusqueda() {
+            pasoBusqueda.classList.remove('hidden');
+            pasoConfirmacion.classList.add('hidden');
+            pasoExito.classList.add('hidden');
+            inputBusqueda.value = '';
+            btnLimpiar.classList.add('hidden');
+            invitadoActual = null;
+            filtrarInvitados();
+        }
+
+        function enviarConfirmacion() {
+            if (!invitadoActual) return;
+            const asisten = document.getElementById('select-asistentes').value;
+            const pareja = `${CFG.novios.novio} & ${CFG.novios.novia}`;
+            const mensaje = asisten === '0'
+                ? `Hola, soy ${invitadoActual.nombre}. Lamentablemente no podré asistir a la boda de ${pareja}. ¡Les deseo lo mejor!`
+                : `¡Hola! Soy ${invitadoActual.nombre}. Confirmo mi asistencia a la boda de ${pareja} para ${asisten} ${plural(Number(asisten), 'persona', 'personas')}. 🤠`;
+            pasoConfirmacion.classList.add('hidden');
+            pasoExito.classList.remove('hidden');
+            const numero = (CFG.confirmacion && CFG.confirmacion.whatsapp) || '';
+            window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
+
+        // --- Música ---
+        const bgMusic = document.getElementById('bg-music');
+        const musicIcon = document.getElementById('music-btn-icon');
+        const musicBtn = document.getElementById('floating-music-btn');
+        let isPlaying = false;
+        let hasMusic = !!CFG.musica;
+        if (hasMusic) {
+            bgMusic.addEventListener('error', () => { hasMusic = false; musicBtn.style.display = 'none'; });
+            bgMusic.src = CFG.musica;
+        } else {
+            musicBtn.style.display = 'none';
+        }
+
+        function reproducirMusica() {
+            if (!hasMusic) return;
+            const p = bgMusic.play();
+            if (p) p.then(() => {
+                isPlaying = true;
+                musicIcon.classList.remove('fa-volume-xmark');
+                musicIcon.classList.add('fa-music', 'animate-pulse');
+            }).catch(() => {});
+        }
+        function toggleMusic(e) {
+            if (e) e.stopPropagation();
+            if (isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+                musicIcon.classList.remove('fa-music', 'animate-pulse');
+                musicIcon.classList.add('fa-volume-xmark');
+            } else reproducirMusica();
+        }
+
+        // --- Apertura del granero ---
+        let abierto = false;
+        function abrirInvitacion() {
+            if (abierto) return;
+            abierto = true;
+            reproducirMusica();
+
+            const welcome = document.getElementById('welcome-screen');
+            const barn = document.getElementById('barn-stage');
+            const main = document.getElementById('main-invitation');
+            ['welcome-sign', 'btn-abrir', 'welcome-guest'].forEach(id => document.getElementById(id).classList.add('welcome-fade'));
+            barn.classList.add('is-open');
+
+            setTimeout(() => barn.classList.add('is-entering'), 1150);
+            setTimeout(() => {
+                main.classList.remove('invitation-pre-open');
+                main.classList.add('invitation-emerging');
+                welcome.classList.add('opacity-0', 'pointer-events-none');
+                initScrollReveal();
+            }, 1500);
+            setTimeout(() => {
+                document.body.classList.remove('overflow-hidden');
+                welcome.style.display = 'none';
+                musicBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 2300);
+        }
+
+        // --- Cuenta regresiva ---
+        function iniciarContador() {
+            const target = new Date(CFG.fecha).getTime();
+            const els = ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds'].map(id => document.getElementById(id));
+            function tick() {
+                let diff = Math.max(0, target - Date.now());
+                if (isNaN(diff)) diff = 0;
+                const vals = [
+                    Math.floor(diff / 86400000),
+                    Math.floor((diff % 86400000) / 3600000),
+                    Math.floor((diff % 3600000) / 60000),
+                    Math.floor((diff % 60000) / 1000)
+                ];
+                els.forEach((el, i) => el.textContent = String(vals[i]).padStart(2, '0'));
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        // --- Reveal al hacer scroll ---
+        function initScrollReveal() {
+            const els = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) return els.forEach(el => el.classList.add('is-visible'));
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); obs.unobserve(en.target); } });
+            }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+            els.forEach(el => obs.observe(el));
+        }
+
+        // --- Luciérnagas ---
+        function poblarLuciernagas(containerId, cantidad) {
+            const c = document.getElementById(containerId);
+            for (let i = 0; i < cantidad; i++) {
+                const f = document.createElement('span');
+                f.className = 'firefly';
+                const size = (Math.random() * 3 + 2.5).toFixed(1);
+                f.style.width = f.style.height = `${size}px`;
+                f.style.left = `${(Math.random() * 94 + 3).toFixed(1)}%`;
+                f.style.top = `${(Math.random() * 92 + 5).toFixed(1)}%`;
+                f.style.animationDuration = `${(Math.random() * 5 + 6).toFixed(1)}s`;
+                f.style.animationDelay = `${(Math.random() * 6).toFixed(1)}s`;
+                c.appendChild(f);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            aplicarConfig();
+            detectarInvitado();
+            iniciarContador();
+            poblarLuciernagas('welcome-fireflies', 18);
+            poblarLuciernagas('fireflies', 26);
+        });
+    </script>
+</body>
+</html>

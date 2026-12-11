@@ -72,7 +72,7 @@ window.EVENTO = {
 
   confirmacion: {
     fechaLimite: "1 de abril de 2027",                  // POR CONFIRMAR
-    whatsapp: "50239792925"                              // POR CONFIRMAR (número que recibe las confirmaciones)
+    whatsapp: "50255955547"                              // POR CONFIRMAR (número que recibe las confirmaciones)
   },
 
   musica: "source/cancion.mp3"   // Coloca aquí la canción. Si no existe, el botón de música se oculta.
